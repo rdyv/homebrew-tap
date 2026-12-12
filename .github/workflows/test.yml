@@ -24,3 +24,12 @@ jobs:
       - run: brew test rdyv/tap/dotkeep
       - run: brew audit --strict rdyv/tap/dotkeep
       - run: dotkeep --help
+
+  namaste:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew tap rdyv/tap "$GITHUB_WORKSPACE"
+      - run: brew install rdyv/tap/namaste
+      - run: brew test rdyv/tap/namaste
+      - run: brew audit --strict rdyv/tap/namaste
