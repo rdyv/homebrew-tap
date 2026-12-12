@@ -1,0 +1,24 @@
+name: namaste
+# Tests the pull request that changes the formula. A merge publishes what the pull request tested,
+# so it runs nothing.
+on:
+  pull_request:
+    paths: [Formula/namaste.rb, .github/workflows/namaste.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: namaste-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew tap rdyv/tap "$GITHUB_WORKSPACE"
+      - run: brew install rdyv/tap/namaste
+      - run: brew test rdyv/tap/namaste
+      - run: brew audit --strict rdyv/tap/namaste

@@ -1,8 +1,14 @@
-name: test
+name: dotkeep
+# Tests the pull request that changes the formula. A merge publishes what the pull request tested,
+# so it runs nothing.
 on:
-  push:
-    branches: [main]
   pull_request:
+    paths: [Formula/dotkeep.rb, .github/workflows/dotkeep.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: dotkeep-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -10,6 +16,9 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
     steps:
       - uses: actions/checkout@v7
       - name: Set up Homebrew
@@ -24,12 +33,3 @@ jobs:
       - run: brew test rdyv/tap/dotkeep
       - run: brew audit --strict rdyv/tap/dotkeep
       - run: dotkeep --help
-
-  namaste:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: brew tap rdyv/tap "$GITHUB_WORKSPACE"
-      - run: brew install rdyv/tap/namaste
-      - run: brew test rdyv/tap/namaste
-      - run: brew audit --strict rdyv/tap/namaste
