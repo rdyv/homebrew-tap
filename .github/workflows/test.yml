@@ -1,0 +1,26 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Homebrew
+        run: |
+          linuxbrew=/home/linuxbrew/.linuxbrew/bin/brew
+          if [ -x "$linuxbrew" ]; then
+            eval "$("$linuxbrew" shellenv)"
+            echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
+          fi
+      - run: brew tap rdyv/tap "$GITHUB_WORKSPACE"
+      - run: brew install rdyv/tap/dotkeep
+      - run: brew test rdyv/tap/dotkeep
+      - run: brew audit --strict rdyv/tap/dotkeep
+      - run: dotkeep --help
