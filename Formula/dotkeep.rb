@@ -1,10 +1,10 @@
 class Dotkeep < Formula
   include Language::Python::Virtualenv
 
-  desc "Keep a chezmoi repo in step with your machine"
+  desc "Back up this machine's config to Git, and restore it on another machine"
   homepage "https://github.com/rdyv/dotkeep"
-  url "https://files.pythonhosted.org/packages/d9/ee/92b39426bfffb40c3ce2e1e71b5d187dc7c6880169b887b71005d63e72b9/dotkeep-1.1.1.tar.gz"
-  sha256 "d4bad27dc2377905e7bf836169575dec24b4d73835be6c6cca2e2a2fbdcc35a0"
+  url "https://files.pythonhosted.org/packages/8a/ce/b6f20d3e50555f1cf9a850fef51ce834a297eb2d3ea49eb6081cc884c652/dotkeep-1.2.1.tar.gz"
+  sha256 "acf2221f2af2142ec3d176709765404c7093e2429fcfc9f02563728b1046f694"
   license "MIT"
 
   depends_on "chezmoi"
