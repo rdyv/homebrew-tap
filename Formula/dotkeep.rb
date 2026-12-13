@@ -3,8 +3,8 @@ class Dotkeep < Formula
 
   desc "Keep a chezmoi repo in step with your machine"
   homepage "https://github.com/rdyv/dotkeep"
-  url "https://files.pythonhosted.org/packages/b0/b7/e132e9cb7fbdbd9b9a3e99e724786da9af707bfe3a2125752f90fc2c2876/dotkeep-1.1.0.tar.gz"
-  sha256 "4af5431b54214487402b4c3ae0ffb5f00a5b2e596bd818b8c0260bfd48c08deb"
+  url "https://files.pythonhosted.org/packages/d9/ee/92b39426bfffb40c3ce2e1e71b5d187dc7c6880169b887b71005d63e72b9/dotkeep-1.1.1.tar.gz"
+  sha256 "d4bad27dc2377905e7bf836169575dec24b4d73835be6c6cca2e2a2fbdcc35a0"
   license "MIT"
 
   depends_on "chezmoi"
