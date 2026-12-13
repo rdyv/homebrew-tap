@@ -3,8 +3,8 @@ class Dotkeep < Formula
 
   desc "Back up this machine's config to Git, and restore it on another machine"
   homepage "https://github.com/rdyv/dotkeep"
-  url "https://files.pythonhosted.org/packages/8a/ce/b6f20d3e50555f1cf9a850fef51ce834a297eb2d3ea49eb6081cc884c652/dotkeep-1.2.1.tar.gz"
-  sha256 "acf2221f2af2142ec3d176709765404c7093e2429fcfc9f02563728b1046f694"
+  url "https://files.pythonhosted.org/packages/39/c4/3f9dbe401fb89ec0d011f217bbed50e6f68dc6a80ceb5995f3e0bb5dab00/dotkeep-1.3.0.tar.gz"
+  sha256 "30e4d319bed07aa80f34464ad7ff54a15c2f1729f1cd05e2c61f9333d39241ac"
   license "MIT"
 
   depends_on "chezmoi"
